@@ -34,6 +34,7 @@ const LayoutEngine = (() => {
             const isEnabled = p.enabled !== false;
             if (!isEnabled && !isAdmin) return '';
 
+            const href = p.path === '/' ? prefix : `${prefix}${p.path.replace(/^\//, '')}`;
             const bodyPage = document.body ? (document.body.getAttribute('data-page') || '') : '';
             const isHome = (p.path === '/' || p.slug === 'home' || p.id === 'home') && 
                            (bodyPage === 'home' || currentPath === '/' || currentPath === '' || currentPath.endsWith('/thuhien') || currentPath.endsWith('/thuhien/'));
@@ -155,6 +156,19 @@ const LayoutEngine = (() => {
             document.body.prepend(headerEl);
         }
 
+        // Group evaluation checklists into a clean single "Đánh giá" dropdown
+        const CHECKLIST_IDS = new Set(['danh-gia', 'danh-gia-thieu-sat', 'danh-gia-di-ung']);
+        const checklistPages = pages.filter(p => CHECKLIST_IDS.has(p.id) && (p.enabled !== false || isAdmin));
+        const bodyPageGlobal = document.body ? (document.body.getAttribute('data-page') || '') : '';
+
+        const CHECKLIST_LABELS = {
+            'danh-gia': 'Sàng lọc Dinh dưỡng (28 câu)',
+            'danh-gia-thieu-sat': 'Nguy cơ Thiếu sắt (14 câu)',
+            'danh-gia-di-ung': 'Nguy cơ Dị ứng (22 dấu hiệu)'
+        };
+
+        let checklistInserted = false;
+
         // Render Desktop / Tablet Navigation Items
         const navItemsHtml = pages.map(p => {
             if (p.id === 'dat-lich') return ''; // Primary CTA button rendered separately
@@ -162,12 +176,56 @@ const LayoutEngine = (() => {
             const isEnabled = p.enabled !== false;
             if (!isEnabled && !isAdmin) return '';
 
+            if (CHECKLIST_IDS.has(p.id)) {
+                if (checklistInserted || checklistPages.length === 0) return '';
+                checklistInserted = true;
+
+                const isAnyChecklistActive = checklistPages.some(cp =>
+                    (bodyPageGlobal && (bodyPageGlobal === cp.slug || bodyPageGlobal === cp.id || (cp.slug && bodyPageGlobal.includes(cp.slug)))) ||
+                    (cp.slug && currentPath.includes('/' + cp.slug))
+                );
+                const dropdownBtnClass = isAnyChecklistActive
+                    ? 'bg-white text-[#174C3B] font-bold shadow-2xs'
+                    : 'text-white hover:bg-white/10 font-bold';
+
+                const dropdownLinks = checklistPages.map(cp => {
+                    const cpHref = `${prefix}${cp.path.replace(/^\//, '')}`;
+                    const cpActive = (bodyPageGlobal && (bodyPageGlobal === cp.slug || bodyPageGlobal === cp.id || (cp.slug && bodyPageGlobal.includes(cp.slug)))) ||
+                                     (cp.slug && currentPath.includes('/' + cp.slug));
+                    const cpLabel = CHECKLIST_LABELS[cp.id] || cp.title;
+                    const cpBadge = (cp.enabled === false && isAdmin)
+                        ? `<span class="ml-1 text-[9px] px-1 rounded bg-amber-100 text-amber-800 font-bold">Ẩn</span>`
+                        : '';
+                    return `
+                        <a href="${cpHref}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${cpActive ? 'bg-[#EEF5EA] text-[#174C3B]' : 'text-zinc-700 hover:bg-[#FAF7F0] hover:text-[#174C3B]'}">
+                            <span>${cpLabel}</span>
+                            ${cpBadge}
+                        </a>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="relative group hidden lg:inline-flex items-center">
+                        <button type="button" class="px-3 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] ${dropdownBtnClass} transition-all inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+                            <span>Đánh giá</span>
+                            <svg class="w-3.5 h-3.5 opacity-80 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 focus-within:visible focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 z-50">
+                            <div class="w-64 rounded-2xl bg-white border border-zinc-200/90 shadow-xl p-1.5 space-y-0.5">
+                                ${dropdownLinks}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
             let href = p.path === '/' ? prefix : `${prefix}${p.path.replace(/^\//, '')}`;
-            const bodyPage = document.body ? (document.body.getAttribute('data-page') || '') : '';
             const isHome = (p.path === '/' || p.slug === 'home' || p.id === 'home') && 
-                           (bodyPage === 'home' || currentPath === '/' || currentPath === '' || currentPath.endsWith('/thuhien') || currentPath.endsWith('/thuhien/'));
+                           (bodyPageGlobal === 'home' || currentPath === '/' || currentPath === '' || currentPath.endsWith('/thuhien') || currentPath.endsWith('/thuhien/'));
             const isActive = isHome || 
-                             (bodyPage && (bodyPage === p.slug || bodyPage === p.id || (p.slug && bodyPage.includes(p.slug)))) || 
+                             (bodyPageGlobal && (bodyPageGlobal === p.slug || bodyPageGlobal === p.id || (p.slug && bodyPageGlobal.includes(p.slug)))) || 
                              (p.slug && p.slug !== 'home' && currentPath.includes('/' + p.slug));
 
             let activeClass = isActive 
@@ -182,20 +240,19 @@ const LayoutEngine = (() => {
             if (p.id === 'home') displayTitle = 'Trang chủ';
             else if (p.id === 'chuyen-gia') displayTitle = 'Chuyên gia';
             else if (p.id === 'dinh-duong') displayTitle = 'Dinh dưỡng';
-            else if (p.id === 'danh-gia') displayTitle = 'Đánh giá';
             else if (p.id === 'tra-cuu') displayTitle = 'Tra cứu';
             else if (p.id === 'cong-dong') displayTitle = 'Cộng đồng';
             else if (p.id === 'pricing') displayTitle = 'Bảng giá';
 
             let responsiveClass = 'inline-flex';
-            if (p.id === 'cong-dong' || p.id === 'pricing' || p.id === 'danh-gia' || p.id === 'tra-cuu') {
+            if (p.id === 'cong-dong' || p.id === 'pricing' || p.id === 'tra-cuu') {
                 responsiveClass = 'hidden lg:inline-flex';
             } else if (p.id === 'dinh-duong') {
                 responsiveClass = 'hidden sm:inline-flex';
             }
 
             return `
-                <a href="${href}" class="px-2 lg:px-3 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] ${activeClass} transition-all items-center ${responsiveClass}">
+                <a href="${href}" class="px-2.5 lg:px-3 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] ${activeClass} transition-all items-center whitespace-nowrap ${responsiveClass}">
                     <span>${displayTitle}</span>
                     ${hiddenBadge}
                 </a>
