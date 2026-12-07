@@ -28,7 +28,7 @@ Phiên bản này được xây dựng **thuần HTML5, Tailwind CSS và JavaScr
 
 * **Trang chủ:** `/` hoặc `/home/`
 * **Trang đặt lịch trò chuyện 1-1:** `/dat-lich/`
-* **Trang quản trị báo cáo:** `/admin/` (Đăng nhập: `admin` / `thuhien2026`)
+* **Trang quản trị báo cáo:** `/admin/` (Yêu cầu đăng nhập quản trị)
 
 ---
 

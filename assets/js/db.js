@@ -102,7 +102,7 @@ const DB = (() => {
     const DEFAULT_ADMIN_CRED = {
         username: 'admin',
         salt: 'thuhien_salt_secure_2026',
-        hash: '7880e57d1f3c390da434aa0b239ed21cf99946f056212a404079509cb3d5b42f' // thuhien2026
+        hash: '7880e57d1f3c390da434aa0b239ed21cf99946f056212a404079509cb3d5b42f'
     };
 
     const DEFAULT_SETTINGS = {
