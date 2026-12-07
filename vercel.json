@@ -33,6 +33,14 @@
       "destination": "/danh-gia-thieu-sat"
     },
     {
+      "source": "/danh-gia-di-ung",
+      "destination": "/danh-gia-di-ung"
+    },
+    {
+      "source": "/di-ung",
+      "destination": "/danh-gia-di-ung"
+    },
+    {
       "source": "/tra-cuu",
       "destination": "/tra-cuu"
     },

@@ -278,9 +278,20 @@ const DB = (() => {
                 category: 'Đánh Giá & Khảo Sát',
                 description: 'Checklist 14 câu hỏi đánh giá nguy cơ thiếu sắt ở trẻ rối loạn phát triển',
                 og_image: 'https://www.thuhien.online/assets/images/loi-khuyen-dinh-duong-share.jpg'
+            },
+            {
+                id: 'danh-gia-di-ung',
+                title: 'Checklist Đánh Giá Nguy Cơ Dị Ứng',
+                path: '/danh-gia-di-ung/',
+                slug: 'danh-gia-di-ung',
+                enabled: true,
+                can_disable: true,
+                category: 'Đánh Giá & Khảo Sát',
+                description: 'Bảng sàng lọc 22 biểu hiện nguy cơ dị ứng tiêu hóa, da liễu, hô hấp và hành vi ở trẻ',
+                og_image: 'https://www.thuhien.online/assets/images/loi-khuyen-dinh-duong-share.jpg'
             }
         ],
-        pages_schema_v: 7,
+        pages_schema_v: 8,
         pages_behavior: 'maintenance_screen', // 'maintenance_screen' | 'redirect_home'
         pages_maintenance_message: 'Trang này hiện đang được Chuyên gia Bùi Thu Hiền và đội ngũ hoàn thiện nội dung để mang đến trải nghiệm chuẩn mực nhất cho phụ huynh. Ba mẹ vui lòng quay lại sau nhé!'
     };
@@ -313,6 +324,20 @@ const DB = (() => {
             created_at: '01/10/2026',
             lead_magnet: 'Báo Cáo Phân Tích Thể Trạng & Phác Đồ Ăn Uống 1:1',
             scoring_guide: 'Phân loại nguy cơ dinh dưỡng thấp / trung bình / cao'
+        },
+        {
+            id: 'checklist_allergy_risk',
+            title: 'Bảng Sàng Lọc & Đánh Giá Nguy Cơ Dị Ứng Ở Trẻ',
+            category: 'Dị Ứng & Miễn Dịch',
+            slug: 'danh-gia-di-ung',
+            path: '/danh-gia-di-ung/',
+            question_count: 22,
+            target_age: 'Mọi độ tuổi',
+            status: 'active',
+            description: 'Sàng lọc 22 dấu hiệu dị ứng theo 4 nhóm: Tiêu hóa & Hấp thu, Ngoài da & Niêm mạc, Hô hấp & TMH, Hành vi & Thần kinh.',
+            created_at: '07/12/2026',
+            lead_magnet: 'Hướng Dẫn Nhật Ký Ăn Uống & Theo Dõi Dị Nguyên 3–5 Ngày',
+            scoring_guide: 'Mức 1: Nguy cơ thấp | Mức 2: Nguy cơ trung bình | Mức 3: Nguy cơ cao'
         }
     ];
 
@@ -1486,6 +1511,7 @@ const DB = (() => {
                     { id: 'home', page: 'Trang chủ', count: pageCounts.home, url: '/', icon: '🏠', role: 'Cổng Tiếp Đón' },
                     { id: 'nutrition_eval', page: 'Sàng lọc Dinh dưỡng', count: pageCounts.nutrition_eval, url: '/danh-gia-dinh-duong/', icon: '📋', role: 'Lead Magnet Chủ Lực' },
                     { id: 'iron_eval', page: 'Đánh giá Thiếu sắt', count: pageCounts.iron_eval, url: '/danh-gia-thieu-sat/', icon: '🩸', role: 'Lead Magnet Vi Chất' },
+                    { id: 'allergy_eval', page: 'Đánh giá Dị ứng', count: pageCounts.allergy_eval, url: '/danh-gia-di-ung/', icon: '🌿', role: 'Lead Magnet Dị Ứng' },
                     { id: 'booking', page: 'Đặt lịch Tư vấn 1:1', count: pageCounts.booking, url: '/dat-lich/', icon: '📅', role: 'Đích Chuyển Đổi 1:1' },
                     { id: 'expert', page: 'Hồ sơ Chuyên gia', count: pageCounts.expert, url: '/chuyen-gia/', icon: '👩‍⚕️', role: 'Xây Dựng Niềm Tin' },
                     { id: 'guide', page: 'Cẩm nang Dinh dưỡng', count: pageCounts.guide, url: '/dinh-duong/', icon: '🥗', role: 'Giáo Dục Nhận Thức' },
@@ -2222,6 +2248,7 @@ const DB = (() => {
             let pageName = 'Trang chủ';
             if (path.includes('danh-gia-dinh-duong')) pageName = 'Sàng lọc Dinh dưỡng';
             else if (path.includes('danh-gia-thieu-sat')) pageName = 'Đánh giá Thiếu sắt';
+            else if (path.includes('danh-gia-di-ung')) pageName = 'Đánh giá Dị ứng';
             else if (path.includes('dat-lich')) pageName = 'Đặt lịch Tư vấn 1:1';
             else if (path.includes('chuyen-gia')) pageName = 'Hồ sơ Chuyên gia';
             else if (path.includes('dinh-duong')) pageName = 'Cẩm nang Dinh dưỡng';

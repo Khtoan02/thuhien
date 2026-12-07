@@ -62,6 +62,26 @@ const DEFAULT_PAGES = [
         description: 'Checklist sàng lọc thói quen ăn uống, nhai nuốt và nguy cơ thiếu hụt vi chất cho trẻ'
     },
     {
+        id: 'danh-gia-thieu-sat',
+        title: 'Checklist Đánh Giá Thiếu Sắt',
+        path: '/danh-gia-thieu-sat/',
+        slug: 'danh-gia-thieu-sat',
+        enabled: true,
+        can_disable: true,
+        category: 'Đánh Giá & Khảo Sát',
+        description: 'Checklist 14 câu hỏi đánh giá nguy cơ thiếu sắt ở trẻ rối loạn phát triển'
+    },
+    {
+        id: 'danh-gia-di-ung',
+        title: 'Checklist Đánh Giá Nguy Cơ Dị Ứng',
+        path: '/danh-gia-di-ung/',
+        slug: 'danh-gia-di-ung',
+        enabled: true,
+        can_disable: true,
+        category: 'Đánh Giá & Khảo Sát',
+        description: 'Bảng sàng lọc 22 biểu hiện nguy cơ dị ứng tiêu hóa, da liễu, hô hấp và hành vi ở trẻ'
+    },
+    {
         id: 'tra-cuu',
         title: 'Tra Cứu Kết Quả Đánh Giá',
         path: '/tra-cuu/',
