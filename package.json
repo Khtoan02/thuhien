@@ -4,7 +4,10 @@
   "description": "Website cá nhân và hệ thống tiếp nhận trao đổi 1:1 cho **Thu Hiền** với định hướng:   > **\"Đồng hành cùng cha mẹ xây dựng thói quen ăn uống phù hợp hơn cho trẻ, bằng những bước nhỏ, cá nhân hóa và có thể duy trì trong đời sống thật.\"**",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
   "repository": {
     "type": "git",
@@ -19,6 +22,18 @@
   "homepage": "https://github.com/Khtoan02/thuhien#readme",
   "dependencies": {
     "@vercel/global-config": "^1.5.1",
-    "nodemailer": "^10.0.13"
+    "next": "^15.5.29",
+    "nodemailer": "^10.0.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
   }
 }
