@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/auth';
 import { getPagesConfig, savePagesConfig } from '@/lib/config';
@@ -25,6 +26,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, message: result.error }, { status: 400 });
     }
 
+    revalidatePath('/', 'layout');
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ success: false, message: 'Invalid JSON payload' }, { status: 400 });

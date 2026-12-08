@@ -73,7 +73,7 @@ export function AdminDashboard({
         body: JSON.stringify({ pages: updated }),
       });
       const json = (await res.json()) as { success?: boolean; message?: string };
-      setConfigMsg(json.success ? 'Đã lưu cấu hình lên Vercel Global Config.' : json.message || 'Lưu thất bại.');
+      setConfigMsg(json.success ? 'Đã lưu cấu hình hiển thị trang.' : json.message || 'Lưu thất bại.');
     } catch {
       setConfigMsg('Lỗi kết nối khi lưu cấu hình.');
     } finally {

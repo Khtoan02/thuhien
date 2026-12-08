@@ -90,6 +90,26 @@ export async function saveDocument(collection: string, docId: string, data: Reco
   }
 }
 
+export async function getDocument<T>(collection: string, docId: string): Promise<T | null> {
+  try {
+    const res = await fetch(`${BASE_URL}/${collection}/${encodeURIComponent(docId)}`, {
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const doc = (await res.json()) as { fields?: Record<string, Record<string, unknown>> };
+    if (!doc || !doc.fields) return null;
+    const obj: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(doc.fields)) {
+      obj[k] = fromFirestoreValue(v);
+    }
+    return obj as T;
+  } catch (err) {
+    console.warn(`Firestore getDocument(${collection}/${docId}) failed:`, err);
+    return null;
+  }
+}
+
 export async function listDocuments<T>(collection: string, pageSize = 100): Promise<T[]> {
   try {
     const res = await fetch(`${BASE_URL}/${collection}?pageSize=${pageSize}`, {
