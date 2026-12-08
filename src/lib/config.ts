@@ -65,22 +65,51 @@ export async function savePagesConfig(pages: SitePageConfig[]): Promise<{ ok: bo
     return { ok: false, error: 'Không đọc được Store ID từ GLOBAL_CONFIG.' };
   }
 
-  const res = await fetch(`https://api.vercel.com/v1/global-config/${storeId}/items`, {
-    method: 'PATCH',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      items: [
-        {
-          operation: 'upsert',
-          key: 'pages_config',
-          value: { pages, updated_at: Date.now() },
-        },
-      ],
-    }),
+  const payload = JSON.stringify({
+    items: [
+      {
+        operation: 'upsert',
+        key: 'pages_config',
+        value: { pages, updated_at: Date.now() },
+      },
+    ],
   });
+
+  const patchItems = async (teamId?: string) => {
+    const qs = teamId ? `?teamId=${encodeURIComponent(teamId)}` : '';
+    return fetch(`https://api.vercel.com/v1/edge-config/${storeId}/items${qs}`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: payload,
+    });
+  };
+
+  let res = await patchItems(process.env.VERCEL_TEAM_ID);
+
+  // If 404 and no VERCEL_TEAM_ID set, the Edge Config may belong to a Vercel Team
+  if (res.status === 404 && !process.env.VERCEL_TEAM_ID) {
+    try {
+      const teamsRes = await fetch('https://api.vercel.com/v2/teams', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (teamsRes.ok) {
+        const teamsJson = (await teamsRes.json()) as { teams?: Array<{ id: string }> };
+        for (const team of teamsJson.teams || []) {
+          const retryRes = await patchItems(team.id);
+          if (retryRes.ok) {
+            res = retryRes;
+            break;
+          }
+          res = retryRes;
+        }
+      }
+    } catch {
+      // ignore team lookup error and surface original error
+    }
+  }
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
