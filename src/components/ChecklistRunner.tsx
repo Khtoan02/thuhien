@@ -146,27 +146,13 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
   return (
     <>
       <section className="pt-20 sm:pt-28 pb-8 md:pb-12 text-center max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#174C3B]/10 text-[#174C3B] text-xs font-bold uppercase tracking-wider mb-4">
-          <svg className="w-3.5 h-3.5 text-[#F08A4B]" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-          </svg>
-          <span>{checklist.badge}</span>
-        </div>
-
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#174C3B] tracking-normal leading-snug mb-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#174C3B] tracking-normal leading-tight mb-4">
           {checklist.title}
         </h1>
 
         <p className="text-sm sm:text-base md:text-lg text-[#5F6E66] max-w-2xl mx-auto leading-relaxed">
           {checklist.subtitle}
         </p>
-
-        <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-[#8FAF91]/30 text-xs font-bold text-[#174C3B] shadow-sm hover:border-[#174C3B] transition-all">
-          <span>Ba mẹ đã từng thực hiện đánh giá?</span>
-          <Link href="/tra-cuu" className="text-[#F08A4B] hover:underline">
-            Tra cứu kết quả qua SĐT tại đây →
-          </Link>
-        </div>
       </section>
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
