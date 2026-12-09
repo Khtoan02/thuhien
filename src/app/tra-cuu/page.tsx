@@ -84,7 +84,7 @@ function LookupContent() {
           </Link>
           <span className="text-zinc-300">•</span>
           <Link href="/danh-gia-dinh-duong" className="text-[#174C3B] hover:underline">
-            Sàng Lọc Dinh Dưỡng (28 câu) →
+            Sàng Lọc Dinh Dưỡng (20 dấu hiệu) →
           </Link>
         </div>
       </div>

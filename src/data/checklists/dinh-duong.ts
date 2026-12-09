@@ -3,135 +3,157 @@ import { ChecklistDefinition } from './types';
 export const nutritionChecklist: ChecklistDefinition = {
   id: 'checklist_nutrition',
   slug: 'danh-gia-dinh-duong',
-  badge: 'Khảo sát dinh dưỡng & tiêu hóa toàn diện',
-  title: 'Phiếu đánh giá & nhận tư vấn dinh dưỡng cho trẻ',
+  badge: 'Bảng sàng lọc dinh dưỡng & tiêu hóa ở trẻ',
+  title: 'Bảng sàng lọc & đánh giá dinh dưỡng ở trẻ',
   subtitle:
-    'Khảo sát các yếu tố về thói quen ăn uống, nhai nuốt, tiêu hóa, môi trường và bổ sung vi chất giúp định hướng chế độ ăn phù hợp cho con.',
-  submitLabel: 'Hoàn Thành & Xem Kết Quả Ngay',
+    'Hãy tích chọn các biểu hiện bé đang gặp phải thường xuyên trong 1–3 tháng gần đây về ăn uống, tiêu hóa và vi chất để nhận đánh giá sơ bộ và hướng dẫn theo dõi phù hợp.',
+  submitLabel: 'Xem Đánh Giá Sơ Bộ Ngay',
   resultHeading: 'Kết Quả Sàng Lọc Dinh Dưỡng & Tiêu Hóa',
-  requireAllQuestions: true,
+  requireAllQuestions: false,
   showBookingCta: false,
   disclaimerDetail:
-    'Kết quả được tổng hợp theo các dấu hiệu sàng lọc của bảng hỏi, chỉ mang tính chất tham khảo và định hướng hỗ trợ phụ huynh. Kết quả không phải là chẩn đoán y khoa, không xác định trẻ thiếu vi chất hay bệnh lý và không thay thế cho việc thăm khám, xét nghiệm hay chỉ định trực tiếp từ bác sĩ chuyên khoa hoặc cơ sở y tế.',
-  groups: [
+    'Bảng sàng lọc này chỉ mang tính chất tham khảo, hỗ trợ phụ huynh nhận diện sớm các dấu hiệu nguy cơ dinh dưỡng và tiêu hóa ở trẻ. Kết quả không phải là chẩn đoán y khoa, không xác định trẻ thiếu vi chất hay bệnh lý và không thay thế cho việc thăm khám, xét nghiệm hay chỉ định trực tiếp từ bác sĩ chuyên khoa hoặc cơ sở y tế.',
+  contextSections: [
     {
-      id: 'eating_habits',
-      shortName: 'Thói quen & Nhai nuốt',
-      title: 'Phần A: Thói quen ăn uống, nhai nuốt & sinh hoạt',
-      items: [
+      id: 'nutritionContext',
+      title: 'Tiền sử & bối cảnh dinh dưỡng hiện tại của bé (có thể chọn nhiều):',
+      options: [
         {
-          id: 'q1',
-          type: 'single-choice',
-          text: '1. Thói quen ăn uống hàng ngày của bé:',
-          options: [
-            { label: 'Bé ăn đa dạng các loại thực phẩm', value: 0, points: 0 },
-            { label: 'Bé kén ăn, chỉ ăn một số món nhất định (< 10 món)', value: 1, points: 1 },
-            { label: 'Bé ăn bình thường nhưng hay ngậm lâu', value: 2, points: 1 },
-          ],
+          id: 'nut_picky',
+          label: 'Bé đang biếng ăn, kén ăn kéo dài hoặc chậm tăng cân / chậm tăng chiều cao.',
+          flag: 'nutrition_risk',
         },
         {
-          id: 'q2',
-          type: 'single-choice',
-          text: '2. Khả năng nhai nuốt và xử lý thức ăn:',
-          options: [
-            { label: 'Nhai nuốt tốt, ăn được đồ thô phù hợp tuổi', value: 0, points: 0 },
-            { label: 'Khó nhai đồ cứng/dai, hay nuốt chửng hoặc nhè bã', value: 1, points: 1 },
-            { label: 'Chỉ ăn đồ xay nhuyễn hoặc cháo loãng', value: 2, points: 2 },
-          ],
+          id: 'nut_digestive',
+          label: 'Bé thường xuyên gặp vấn đề tiêu hóa (táo bón, phân sống, đầy hơi, nôn trớ) hoặc ốm vặt.',
+          flag: 'nutrition_risk',
         },
-        {
-          id: 'q4',
-          type: 'single-choice',
-          text: '3. Chất lượng giấc ngủ ban đêm:',
-          options: [
-            { label: 'Ngủ sâu giấc, ít thức giấc giữa đêm', value: 0, points: 0 },
-            { label: 'Khó vào giấc, hay trằn trọc hoặc thức giấc khóc đêm', value: 1, points: 1 },
-            { label: 'Ngủ rất ít, hay kích động hoặc đổ mồ hôi trộm nhiều', value: 2, points: 2 },
-          ],
-        },
-        {
-          id: 'q6',
-          type: 'single-choice',
-          text: '4. Sử dụng thiết bị điện tử (điện thoại, TV, iPad) trong khi ăn:',
-          options: [
-            { label: 'Không sử dụng khi ăn', value: 0, points: 0 },
-            { label: 'Thỉnh thoảng mới xem', value: 1, points: 1 },
-            { label: 'Phải có thiết bị điện tử bé mới chịu ăn', value: 2, points: 2 },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'clinical_14',
-      shortName: 'Dấu hiệu lâm sàng',
-      title: 'Phần B: 14 dấu hiệu tiêu hóa, cảm giác & môi trường',
-      subtitle: 'Chọn "Có" hoặc "Không" theo tình trạng thực tế của bé',
-      items: [
-        { id: 'q7_1', type: 'yes-no', pointsYes: 0, pointsNo: 1, text: '1. Trẻ có thích những đồ dùng và thức ăn thô ráp không?', hint: 'Nếu từ chối/sợ chạm đồ thô ráp = nguy cơ kén ăn cảm giác' },
-        { id: 'q7_2', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '2. Trẻ có tình trạng lười ăn rau, lười ăn hoa quả không?' },
-        { id: 'q7_3', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '3. Trẻ có quá nhạy cảm với mùi, màu sắc hoặc kết cấu thực phẩm nào không?' },
-        { id: 'q7_4', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '4. Trẻ có thường xuyên sử dụng thực phẩm trái mùa không?' },
-        { id: 'q7_5', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '5. Trẻ có thường xuyên ăn bánh kẹo ngọt, đồ ngọt không?' },
-        { id: 'q7_6', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '6. Trẻ có thường xuyên uống nước ngọt, nước có gas không?' },
-        { id: 'q7_7', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '7. Trẻ có thường xuyên sử dụng socola, thực phẩm chứa caffein không?' },
-        { id: 'q7_8', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '8. Trẻ có ăn các thực phẩm chế biến sẵn, đóng hộp (xúc xích, mì gói, snack...)?' },
-        { id: 'q7_9', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '9. Trẻ có sống gần nhà máy, xí nghiệp, khói bụi hoặc nguồn ô nhiễm không?' },
-        { id: 'q7_10', type: 'yes-no', pointsYes: 0, pointsNo: 1, text: '10. Trẻ có được sử dụng nguồn nước tinh khiết, lọc RO/Nano đạt chuẩn không?' },
-        { id: 'q7_11', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '11. Trẻ thường xuyên xì hơi hoặc đi phân có mùi khó chịu/chua nồng không?' },
-        { id: 'q7_12', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '12. Trẻ có khó khăn, sợ sệt hoặc gồng mình khi đi đại tiện không?' },
-        { id: 'q7_13', type: 'yes-no', pointsYes: 0, pointsNo: 1, text: '13. Trẻ có thường xuyên hoạt động thể lực (đi bộ, bơi, chạy nhảy, đạp xe...)?' },
-        { id: 'q7_14', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '14. Trẻ có gặp khó khăn khi cầm thìa, tự xúc cơm ăn không?' },
-      ],
-    },
-    {
-      id: 'supplements_9',
-      shortName: 'Vi chất & Chế độ ăn',
-      title: 'Phần C: Tình hình bổ sung vi chất & chế độ ăn kiêng',
-      items: [
-        { id: 'supp_vitamin', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '1. Trẻ có uống bổ sung vitamin/khoáng chất hàng ngày không?' },
-        { id: 'supp_special', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '2. Trẻ có dùng sản phẩm dinh dưỡng dành riêng cho trẻ phổ tự kỷ không?' },
-        { id: 'supp_gfcf', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '3. Trẻ đã thử chế độ ăn kiêng không gluten, không casein (GFCF) chưa?' },
-        { id: 'supp_iron', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: '4. Trẻ có dấu hiệu thiếu máu hoặc từng được chẩn đoán thiếu máu thiếu sắt?' },
-        { id: 'supp_vitd_test', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '5. Trẻ đã từng được xét nghiệm kiểm tra mức Vitamin D trong máu chưa?' },
-        { id: 'supp_vitd_use', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '6. Trẻ có đang bổ sung Vitamin D hàng ngày hoặc liều cao không?' },
-        { id: 'supp_enzyme', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '7. Trẻ có đang dùng men tiêu hóa (Enzyme) hỗ trợ không?' },
-        { id: 'supp_omega', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '8. Trẻ có uống Omega-3, Kẽm, Magie, Acid folic, B6... không?' },
-        { id: 'supp_probiotic', type: 'yes-no', pointsYes: 0, pointsNo: 0, text: '9. Trẻ có dùng men vi sinh (probiotic) hoặc ăn thực phẩm lên men (≥2 lần/tuần)?' },
+        { id: 'nut_normal', label: 'Ăn uống và tăng trưởng tương đối ổn định theo độ tuổi.', exclusive: true },
       ],
     },
   ],
-  evaluate({ answers }) {
-    let totalScore = 0;
-    for (const val of Object.values(answers)) {
-      totalScore += Number(val || 0);
-    }
+  groups: [
+    {
+      id: 'eating_behavior',
+      shortName: 'Thói quen & Nhai nuốt',
+      title: 'Nhóm 1: Thói quen ăn uống, nhai nuốt & bữa ăn',
+      items: [
+        { id: 'nut_g1_1', type: 'checkbox', text: 'Bé kén ăn, chỉ ăn một số món nhất định (dưới 10 món) hoặc từ chối nhóm thực phẩm mới.' },
+        { id: 'nut_g1_2', type: 'checkbox', text: 'Khó nhai đồ cứng/dai, hay ngậm thức ăn lâu, nuốt chửng hoặc nhè bã.' },
+        { id: 'nut_g1_3', type: 'checkbox', text: 'Chỉ ăn đồ xay nhuyễn hoặc cháo loãng dù đã qua độ tuổi tập nhai.' },
+        { id: 'nut_g1_4', type: 'checkbox', text: 'Phải có điện thoại, TV hoặc iPad mới chịu ngồi ăn / nuốt thức ăn.' },
+        { id: 'nut_g1_5', type: 'checkbox', text: 'Lười ăn rau xanh, hoa quả tươi dẫn đến thiếu chất xơ và vitamin tự nhiên.' },
+        { id: 'nut_g1_6', type: 'checkbox', text: 'Quá nhạy cảm với mùi, màu sắc hoặc kết cấu thức ăn (dễ buồn nôn, phản kháng khi chạm đồ lạ).' },
+      ],
+    },
+    {
+      id: 'digestive_absorption',
+      shortName: 'Tiêu hóa & Hấp thu',
+      title: 'Nhóm 2: Biểu hiện Tiêu hóa & Hấp thu',
+      items: [
+        { id: 'nut_g2_1', type: 'checkbox', text: 'Táo bón kéo dài, đi đại tiện khó khăn, sợ sệt hoặc gồng mình khi đi ngoài.' },
+        { id: 'nut_g2_2', type: 'checkbox', text: 'Tiêu chảy, phân sống, hoặc thường xuyên xì hơi / đi phân có mùi chua nồng khó chịu.' },
+        { id: 'nut_g2_3', type: 'checkbox', text: 'Hay đầy hơi, chướng bụng, ợ hơi hoặc trào ngược, nôn trớ sau ăn.' },
+        { id: 'nut_g2_4', type: 'checkbox', text: 'Uống nhiều sữa bò/sữa tươi (trên 500–600 ml/ngày) làm bé no ngang và ăn ít bữa chính.' },
+        { id: 'nut_g2_5', type: 'checkbox', text: 'Chậm tăng cân, suy dinh dưỡng hoặc ăn nhiều nhưng hấp thu kém.' },
+      ],
+    },
+    {
+      id: 'diet_environment',
+      shortName: 'Khẩu phần & Sinh hoạt',
+      title: 'Nhóm 3: Khẩu phần đường – phụ gia & Thói quen sinh hoạt',
+      items: [
+        { id: 'nut_g3_1', type: 'checkbox', text: 'Thường xuyên ăn bánh kẹo ngọt, đồ ngọt tinh luyện hàng ngày.' },
+        { id: 'nut_g3_2', type: 'checkbox', text: 'Thường xuyên uống nước ngọt, nước có gas, trà sữa hoặc đồ uống có đường.' },
+        { id: 'nut_g3_3', type: 'checkbox', text: 'Hay ăn thực phẩm chế biến sẵn, đóng hộp (xúc xích, mì gói, snack, đồ chiên rán).' },
+        { id: 'nut_g3_4', type: 'checkbox', text: 'Ít vận động thể lực ngoài trời (chạy nhảy, đi bộ, bơi, đạp xe) làm giảm nhu động ruột.' },
+        { id: 'nut_g3_5', type: 'checkbox', text: 'Khó vào giấc, trằn trọc ban đêm, ngủ không sâu giấc hoặc hay đổ mồ hôi trộm nhiều.' },
+      ],
+    },
+    {
+      id: 'micronutrients',
+      shortName: 'Dấu hiệu Vi chất',
+      title: 'Nhóm 4: Dấu hiệu nghi ngờ thiếu hụt Vi chất & Miễn dịch',
+      items: [
+        { id: 'nut_g4_1', type: 'checkbox', text: 'Da, môi hoặc lòng bàn tay nhợt nhạt; bé dễ mệt mỏi, uể oải.' },
+        { id: 'nut_g4_2', type: 'checkbox', text: 'Ít ăn thực phẩm giàu sắt, kẽm (thịt đỏ, cá, hải sản, trứng, các loại đậu).' },
+        { id: 'nut_g4_3', type: 'checkbox', text: 'Chưa được bổ sung Vitamin D / vi chất phù hợp hoặc ít tiếp xúc ánh nắng sáng.' },
+        { id: 'nut_g4_4', type: 'checkbox', text: 'Hay ốm vặt, viêm đường hô hấp hoặc nhiệt miệng, móng tay giòn/xước măng rô.' },
+      ],
+    },
+  ],
+  preparationSteps: [
+    {
+      title: '1. Ghi Nhật ký Ăn uống & Tiêu hóa (3–5 ngày)',
+      body: 'Ghi lại chi tiết lượng ăn, lượng sữa/nước mỗi ngày, món bé thích/từ chối và tình trạng đi tiêu, giấc ngủ của con.',
+    },
+    {
+      title: '2. Chụp ảnh khẩu phần & thực phẩm đang dùng',
+      body: 'Chụp lại 1–2 bữa ăn thực tế của bé, tình trạng phân (theo bảng Bristol) và nhãn các loại sữa hoặc vitamin bé đang sử dụng.',
+    },
+  ],
+  evaluate({ answers, contextFlags }) {
+    const breakdown = this.groups.map((g) => ({
+      label: g.shortName,
+      count: g.items.filter((it) => Boolean(answers[it.id])).length,
+      total: g.items.length,
+    }));
+    const totalSelected = breakdown.reduce((sum, g) => sum + g.count, 0);
+    const activeGroups = breakdown.filter((g) => g.count > 0).length;
+    const hasRiskContext = contextFlags.has('nutrition_risk');
 
-    if (totalScore <= 4) {
+    const statsText =
+      `Đã chọn ${totalSelected}/20 biểu hiện tại ${activeGroups}/4 nhóm` +
+      (hasRiskContext ? ' • Có yếu tố nguy cơ biếng ăn / tiêu hóa' : '');
+
+    if (totalSelected === 0) {
       return {
         riskLevel: 'low',
-        riskTitle: 'Nguy cơ rối loạn dinh dưỡng thấp',
-        summaryText: `Tổng điểm sàng lọc: ${totalScore} điểm. Nền tảng ăn uống và tiêu hóa của bé tương đối ổn định.`,
-        adviceText: 'Ba mẹ tiếp tục duy trì thực đơn đa dạng, hạn chế đường tinh luyện và theo dõi định kỳ.',
-        score: totalScore,
+        riskTitle: 'Nền tảng dinh dưỡng & tiêu hóa ổn định',
+        statsText,
+        summaryText: 'Hiện tại bé chưa có biểu hiện bất thường nào được tích chọn trong 4 nhóm dinh dưỡng.',
+        adviceText: 'Ba mẹ tiếp tục duy trì thực đơn đa dạng, cân đối các nhóm chất và hạn chế đồ ngọt chế biến sẵn.',
+        score: 0,
+        breakdown,
       };
     }
 
-    if (totalScore <= 10) {
+    if (totalSelected >= 6 && (activeGroups >= 3 || hasRiskContext)) {
+      return {
+        riskLevel: 'high',
+        riskTitle: 'MỨC 3: Nguy cơ cao / Cần rà soát dinh dưỡng chuyên sâu',
+        statsText,
+        summaryText:
+          'Bé đang có nhiều rào cản đồng thời về thói quen ăn uống, hấp thu tiêu hóa và nguy cơ thiếu hụt vi chất, có thể ảnh hưởng trực tiếp đến tăng trưởng và sức đề kháng.',
+        adviceText:
+          'Ba mẹ nên ghi nhật ký ăn uống 3–5 ngày, chụp ảnh khẩu phần & nhãn sữa/vi chất đang dùng và trao đổi với chuyên gia dinh dưỡng/y tế để có lộ trình điều chỉnh phù hợp.',
+        score: totalSelected,
+        breakdown,
+      };
+    }
+
+    if (totalSelected >= 3 || activeGroups >= 2 || (totalSelected >= 1 && hasRiskContext)) {
       return {
         riskLevel: 'medium',
-        riskTitle: 'Nguy cơ trung bình — Cần điều chỉnh thói quen & khẩu phần',
-        summaryText: `Tổng điểm sàng lọc: ${totalScore} điểm. Bé đang có một số rào cản về chọn lọc thực phẩm, tiêu hóa hoặc thói quen bữa ăn.`,
-        adviceText: 'Nên rà soát lại nhóm thực phẩm ngọt/chế biến sẵn, tăng cường rau xanh và ghi nhật ký ăn uống 5–7 ngày để tối ưu dần từng bước.',
-        score: totalScore,
+        riskTitle: 'MỨC 2: Nguy cơ trung bình / Cần điều chỉnh khẩu phần',
+        statsText,
+        summaryText:
+          'Khẩu phần và thói quen ăn uống của bé đang có dấu hiệu mất cân đối hoặc quá tải ở một số nhóm (đồ ngọt, sữa, thiếu rau xanh hoặc thiếu vận động).',
+        adviceText:
+          'Cần ghi nhật ký ăn uống 5–7 ngày, giảm dần đường tinh luyện/thiết bị điện tử khi ăn và tăng cường thực phẩm tự nhiên giàu vi chất.',
+        score: totalSelected,
+        breakdown,
       };
     }
 
     return {
-      riskLevel: 'high',
-      riskTitle: 'Nguy cơ cao — Cần đồng hành & rà soát chuyên sâu',
-      summaryText: `Tổng điểm sàng lọc: ${totalScore} điểm. Bé có nhiều dấu hiệu nhạy cảm tiêu hóa, kén ăn kéo dài hoặc thiếu hụt vi chất cần được chú ý sớm.`,
-      adviceText: 'Ba mẹ nên gửi kết quả qua Zalo để được hướng dẫn lộ trình điều chỉnh thói quen ăn uống và cân nhắc kiểm tra vi chất tại cơ sở y tế.',
-      score: totalScore,
+      riskLevel: 'low',
+      riskTitle: 'MỨC 1: Nguy cơ thấp / Theo dõi thêm',
+      statsText,
+      summaryText: 'Bé mới có 1–2 dấu hiệu nhẹ về thói quen ăn uống hoặc khẩu phần, chưa có biểu hiện rối loạn dinh dưỡng kéo dài.',
+      adviceText: 'Ba mẹ theo dõi thêm trong 2 tuần, duy trì giờ ăn ổn định và đa dạng hóa món ăn theo độ tuổi.',
+      score: totalSelected,
+      breakdown,
     };
   },
 };

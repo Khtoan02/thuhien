@@ -81,14 +81,14 @@ export const DEFAULT_PAGES: SitePageConfig[] = [
   },
   {
     id: 'danh-gia',
-    title: 'Phiếu Đánh Giá Dinh Dưỡng',
-    shortTitle: 'Sàng lọc Dinh dưỡng (28 câu)',
+    title: 'Bảng Sàng Lọc & Đánh Giá Dinh Dưỡng',
+    shortTitle: 'Sàng lọc Dinh dưỡng (20 dấu hiệu)',
     path: '/danh-gia-dinh-duong',
     slug: 'danh-gia-dinh-duong',
     enabled: true,
     can_disable: true,
     category: 'Đánh Giá & Khảo Sát',
-    description: 'Checklist sàng lọc thói quen ăn uống, nhai nuốt và nguy cơ thiếu hụt vi chất cho trẻ',
+    description: 'Checklist 20 biểu hiện sàng lọc thói quen ăn uống, nhai nuốt, tiêu hóa và nguy cơ thiếu vi chất ở trẻ',
   },
   {
     id: 'danh-gia-thieu-sat',
