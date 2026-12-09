@@ -76,15 +76,15 @@ function LookupContent() {
         <div className="flex flex-wrap items-center gap-2 text-xs font-bold pt-1">
           <span className="text-zinc-400">Chưa làm bài?</span>
           <Link href="/danh-gia-thieu-sat" className="text-amber-700 hover:underline">
-            Checklist Thiếu Sắt (14 câu) →
+            Dấu hiệu thiếu sắt →
           </Link>
           <span className="text-zinc-300">•</span>
           <Link href="/danh-gia-di-ung" className="text-orange-700 hover:underline">
-            Sàng Lọc Dị Ứng (22 dấu hiệu) →
+            Dấu hiệu dị ứng →
           </Link>
           <span className="text-zinc-300">•</span>
           <Link href="/danh-gia-dinh-duong" className="text-[#174C3B] hover:underline">
-            Sàng Lọc Dinh Dưỡng (20 dấu hiệu) →
+            Dấu hiệu dinh dưỡng →
           </Link>
         </div>
       </div>

@@ -3,46 +3,45 @@ import { ChecklistDefinition } from './types';
 export const allergyChecklist: ChecklistDefinition = {
   id: 'checklist_allergy_risk',
   slug: 'danh-gia-di-ung',
-  badge: 'Công cụ sàng lọc nguy cơ dị ứng chuyên sâu',
-  title: 'Bảng sàng lọc & đánh giá nguy cơ dị ứng ở trẻ',
-  subtitle:
-    'Hãy tích chọn tất cả các biểu hiện bé đang gặp phải thường xuyên hoặc lặp đi lặp lại trong 1–3 tháng gần đây để nhận đánh giá sơ bộ và hướng dẫn theo dõi phù hợp.',
-  submitLabel: 'Xem Đánh Giá Sơ Bộ Ngay',
-  resultHeading: 'Kết Quả Sàng Lọc Nguy Cơ Dị Ứng',
+  badge: 'Dành cho ba mẹ',
+  title: 'Dấu hiệu nhận biết các vấn đề ở trẻ dị ứng',
+  subtitle: 'Tích chọn các dấu hiệu bé hay gặp trong 1–3 tháng gần đây để xem gợi ý theo dõi phù hợp.',
+  submitLabel: 'Xem kết quả',
+  resultHeading: 'Kết quả tham khảo',
   requireAllQuestions: false,
   showBookingCta: false,
   disclaimerDetail:
-    'Bảng sàng lọc này chỉ mang tính chất tham khảo, hỗ trợ phụ huynh nhận diện sớm các dấu hiệu nguy cơ và theo dõi biểu hiện của trẻ. Kết quả không phải là chẩn đoán y khoa, không xác định bệnh lý hay dị nguyên chính xác, và không thay thế cho việc thăm khám, xét nghiệm hay chỉ định trực tiếp từ bác sĩ chuyên khoa hoặc cơ sở y tế.',
+    'Nội dung chỉ mang tính chất tham khảo, hỗ trợ ba mẹ nhận biết sớm các dấu hiệu và theo dõi biểu hiện của trẻ. Kết quả không phải là chẩn đoán y khoa và không thay thế cho việc thăm khám, xét nghiệm từ bác sĩ hoặc cơ sở y tế.',
   contextSections: [
     {
       id: 'healthHistory',
-      title: 'Tiền sử sức khỏe của bé (có thể chọn nhiều):',
+      title: 'Trước đây bé có từng:',
       options: [
         {
           id: 'health_allergy',
-          label: 'Bé từng có biểu hiện dị ứng thức ăn, dị ứng thời tiết hoặc dị ứng thuốc trước đây.',
+          label: 'Bị dị ứng thức ăn, dị ứng thời tiết hoặc dị ứng thuốc.',
           flag: 'health_risk',
         },
         {
           id: 'health_recurrent',
-          label: 'Bé thường xuyên ốm vặt, viêm đường hô hấp hoặc rối loạn tiêu hóa kéo dài.',
+          label: 'Hay ốm vặt, viêm đường hô hấp hoặc rối loạn tiêu hóa kéo dài.',
           flag: 'health_risk',
         },
-        { id: 'health_none', label: 'Chưa từng ghi nhận tiền sử dị ứng rõ rệt.', exclusive: true },
+        { id: 'health_none', label: 'Chưa từng ghi nhận dấu hiệu dị ứng rõ rệt.', exclusive: true },
       ],
     },
     {
       id: 'familyHistory',
-      title: 'Tiền sử gia đình (Ba, mẹ, anh chị em ruột):',
+      title: 'Trong gia đình (ba, mẹ, anh chị em):',
       options: [
         {
           id: 'fam_allergy',
-          label: 'Có người bị viêm mũi dị ứng, hen suyễn, chàm sữa (viêm da cơ địa), nổi mề đay.',
+          label: 'Có người bị viêm mũi dị ứng, hen suyễn, chàm sữa hoặc nổi mề đay.',
           flag: 'family_risk',
         },
         {
           id: 'fam_food',
-          label: 'Có người bị dị ứng thực phẩm, dị ứng thuốc hoặc bất dung nạp (sữa, gluten...).',
+          label: 'Có người bị dị ứng thức ăn, dị ứng thuốc hoặc khó tiêu sữa, bột mì.',
           flag: 'family_risk',
         },
         { id: 'fam_none', label: 'Không rõ / Không có.', exclusive: true },
@@ -52,64 +51,63 @@ export const allergyChecklist: ChecklistDefinition = {
   groups: [
     {
       id: 'digestive',
-      shortName: 'Tiêu hóa & Hấp thu',
-      title: 'Nhóm 1: Biểu hiện Tiêu hóa & Hấp thu',
+      shortName: 'Tiêu hóa & ăn uống',
+      title: '1. Tiêu hóa & ăn uống',
       items: [
         { id: 'alg_g1_1', type: 'checkbox', text: 'Táo bón kéo dài (đi ngoài dưới 3 lần/tuần, phân cứng, rặn đỏ mặt).' },
-        { id: 'alg_g1_2', type: 'checkbox', text: 'Tiêu chảy, phân sống, phân nhầy hoặc có mùi chua/thối khẳm bất thường.' },
-        { id: 'alg_g1_3', type: 'checkbox', text: 'Đầy hơi, chướng bụng, ợ hơi, trung tiện nhiều (đặc biệt sau khi uống sữa hoặc ăn một số thực phẩm nhất định).' },
-        { id: 'alg_g1_4', type: 'checkbox', text: 'Trào ngược dạ dày - thực quản, hay nôn trớ, ọc sữa.' },
-        { id: 'alg_g1_5', type: 'checkbox', text: 'Biếng ăn, kén ăn kéo dài, sợ ăn hoặc từ chối một số nhóm thực phẩm nhất định do khó chịu đường tiêu hóa.' },
-        { id: 'alg_g1_6', type: 'checkbox', text: 'Thèm ăn bất thường các thực phẩm chứa sữa bò (phô mai, sữa tươi) hoặc tinh bột/bánh mì (gluten) – ăn vào dễ bứt rứt, hưng phấn quá mức.' },
-        { id: 'alg_g1_7', type: 'checkbox', text: 'Chậm tăng cân, suy dinh dưỡng hoặc hấp thu kém, thiếu hụt vi chất.' },
+        { id: 'alg_g1_2', type: 'checkbox', text: 'Tiêu chảy, phân sống, phân nhầy hoặc có mùi chua/thối bất thường.' },
+        { id: 'alg_g1_3', type: 'checkbox', text: 'Đầy hơi, chướng bụng, ợ hơi, xì hơi nhiều (nhất là sau khi uống sữa hoặc ăn một số món nhất định).' },
+        { id: 'alg_g1_4', type: 'checkbox', text: 'Hay trào ngược, nôn trớ, ọc sữa.' },
+        { id: 'alg_g1_5', type: 'checkbox', text: 'Biếng ăn, kén ăn kéo dài, sợ ăn hoặc né một số nhóm thức ăn.' },
+        { id: 'alg_g1_6', type: 'checkbox', text: 'Thèm ăn bất thường đồ chứa sữa bò (phô mai, sữa tươi) hoặc bánh mì/bột mì – ăn xong dễ bứt rứt, quá khích.' },
+        { id: 'alg_g1_7', type: 'checkbox', text: 'Chậm tăng cân, nhẹ cân hoặc ăn được nhưng hấp thu kém.' },
       ],
     },
     {
       id: 'skin',
-      shortName: 'Ngoài da & Niêm mạc',
-      title: 'Nhóm 2: Biểu hiện Ngoài da & Niêm mạc',
+      shortName: 'Ngoài da',
+      title: '2. Ngoài da',
       items: [
-        { id: 'alg_g2_1', type: 'checkbox', text: 'Da khô ráp, sần sùi (hay gặp ở má, khuỷu tay, khoeo chân), chàm sữa (viêm da cơ địa) kéo dài hoặc tái phát.' },
-        { id: 'alg_g2_2', type: 'checkbox', text: 'Thường xuyên nổi mề đay, mẩn đỏ, phát ban ngứa ngáy sau khi ăn hoặc khi thời tiết thay đổi.' },
-        { id: 'alg_g2_3', type: 'checkbox', text: 'Quầng thâm rõ dưới mắt ("mắt gấu trúc" dị ứng) dù bé ngủ đủ giấc.' },
-        { id: 'alg_g2_4', type: 'checkbox', text: 'Đỏ bừng tai hoặc đỏ ửng hai bên má bất thường sau khi ăn một số thực phẩm nhất định.' },
-        { id: 'alg_g2_5', type: 'checkbox', text: 'Hay gãi, cào cấu da, bứt rứt khó chịu khi tiếp xúc với một số chất liệu vải, xà phòng hoặc môi trường bụi bặm.' },
+        { id: 'alg_g2_1', type: 'checkbox', text: 'Da khô ráp, sần sùi (ở má, khuỷu tay, khoeo chân), chàm sữa kéo dài hoặc hay tái phát.' },
+        { id: 'alg_g2_2', type: 'checkbox', text: 'Thường xuyên nổi mề đay, mẩn đỏ, ngứa ngáy sau khi ăn hoặc khi đổi thời tiết.' },
+        { id: 'alg_g2_3', type: 'checkbox', text: 'Có quầng thâm rõ dưới mắt dù bé ngủ đủ giấc.' },
+        { id: 'alg_g2_4', type: 'checkbox', text: 'Đỏ bừng tai hoặc đỏ ửng hai bên má sau khi ăn một số món nhất định.' },
+        { id: 'alg_g2_5', type: 'checkbox', text: 'Hay gãi, cào da, khó chịu khi tiếp xúc một số loại vải, xà phòng hoặc bụi.' },
       ],
     },
     {
       id: 'respiratory',
-      shortName: 'Hô hấp & Tai Mũi Họng',
-      title: 'Nhóm 3: Biểu hiện Hô hấp & Tai Mũi Họng',
+      shortName: 'Mũi họng & hô hấp',
+      title: '3. Mũi họng & hô hấp',
       items: [
-        { id: 'alg_g3_1', type: 'checkbox', text: 'Nghẹt mũi, sổ mũi trong kéo dài (không sốt), hay hắt hơi thành tràng vào buổi sáng sớm.' },
-        { id: 'alg_g3_2', type: 'checkbox', text: 'Hay dùng tay dụi mũi, đẩy mũi lên trên ("kiểu chào dị ứng") hoặc dụi mắt, chảy nước mắt, chớp mắt liên tục.' },
-        { id: 'alg_g3_3', type: 'checkbox', text: 'Ngủ ngáy to, thở bằng miệng khi ngủ, hay giật mình thức giấc nửa đêm do nghẹt mũi.' },
-        { id: 'alg_g3_4', type: 'checkbox', text: 'Ho khan kéo dài, ho tăng lên khi vận động mạnh, cười đùa hoặc về đêm gần sáng.' },
-        { id: 'alg_g3_5', type: 'checkbox', text: 'Viêm tai giữa hoặc viêm mũi họng tái đi tái lại nhiều lần trong năm.' },
+        { id: 'alg_g3_1', type: 'checkbox', text: 'Nghẹt mũi, sổ mũi trong kéo dài (không sốt), hay hắt hơi liên tục vào sáng sớm.' },
+        { id: 'alg_g3_2', type: 'checkbox', text: 'Hay dụi mũi, đẩy mũi lên trên hoặc dụi mắt, chảy nước mắt, chớp mắt nhiều.' },
+        { id: 'alg_g3_3', type: 'checkbox', text: 'Ngủ ngáy to, thở bằng miệng khi ngủ, hay giật mình thức giấc vì nghẹt mũi.' },
+        { id: 'alg_g3_4', type: 'checkbox', text: 'Ho khan kéo dài, ho nhiều hơn khi chạy nhảy, cười đùa hoặc về đêm gần sáng.' },
+        { id: 'alg_g3_5', type: 'checkbox', text: 'Viêm tai giữa hoặc viêm mũi họng lặp lại nhiều lần trong năm.' },
       ],
     },
     {
       id: 'behavior_sleep',
-      shortName: 'Hành vi & Giấc ngủ',
-      title: 'Nhóm 4: Biểu hiện Hành vi, Giấc ngủ & Thể trạng chung',
-      subtitle: 'Liên quan đến phản ứng dị ứng',
+      shortName: 'Giấc ngủ & tâm trạng',
+      title: '4. Giấc ngủ & tâm trạng',
       items: [
-        { id: 'alg_g4_1', type: 'checkbox', text: 'Tâm trạng thay đổi thất thường: Cáu gắt vô cớ, quấy khóc, bứt rứt khó chịu sau bữa ăn khoảng 30 phút – 2 tiếng.' },
-        { id: 'alg_g4_2', type: 'checkbox', text: 'Bồn chồn, hiếu động quá mức, khó ngồi yên (đặc biệt sau khi ăn đồ ngọt, phẩm màu, thực phẩm chế biến sẵn).' },
-        { id: 'alg_g4_3', type: 'checkbox', text: 'Mệt mỏi, uể oải, kém tập trung, giảm hứng thú vui chơi và học tập.' },
-        { id: 'alg_g4_4', type: 'checkbox', text: 'Rối loạn giấc ngủ: Khó vào giấc, trằn trọc, ngủ không sâu giấc hoặc khóc đêm do ngứa ngáy, nghẹt mũi, đầy bụng.' },
-        { id: 'alg_g4_5', type: 'checkbox', text: 'Nhạy cảm, dễ khó chịu với môi trường xung quanh khi cơ thể đang bùng phát các triệu chứng dị ứng.' },
+        { id: 'alg_g4_1', type: 'checkbox', text: 'Dễ cáu gắt vô cớ, quấy khóc, bứt rứt sau bữa ăn khoảng 30 phút – 2 tiếng.' },
+        { id: 'alg_g4_2', type: 'checkbox', text: 'Bồn chồn, khó ngồi yên (nhất là sau khi ăn đồ ngọt, bánh kẹo có màu, đồ đóng gói).' },
+        { id: 'alg_g4_3', type: 'checkbox', text: 'Mệt mỏi, uể oải, kém tập trung, ít hứng thú vui chơi.' },
+        { id: 'alg_g4_4', type: 'checkbox', text: 'Khó vào giấc, trằn trọc, ngủ không sâu giấc hoặc khóc đêm vì ngứa, nghẹt mũi, đầy bụng.' },
+        { id: 'alg_g4_5', type: 'checkbox', text: 'Nhạy cảm, dễ khó chịu với xung quanh khi cơ thể đang nổi mẩn hoặc nghẹt mũi.' },
       ],
     },
   ],
   preparationSteps: [
     {
-      title: '1. Ghi Nhật ký Ăn uống & Triệu chứng (3–5 ngày)',
-      body: 'Ghi lại chi tiết bé ăn gì, uống gì và các phản ứng đi kèm (phân, giấc ngủ, mẩn ngứa, sổ mũi, quấy khóc) trong vòng 24 giờ sau ăn.',
+      title: '1. Ghi lại bữa ăn & phản ứng (3–5 ngày)',
+      body: 'Ghi ngắn gọn bé ăn gì, uống gì và các dấu hiệu đi kèm (phân, giấc ngủ, mẩn ngứa, sổ mũi, quấy khóc) trong 24 giờ sau ăn.',
     },
     {
-      title: '2. Chụp ảnh thực tế làm tư liệu đối chiếu',
-      body: 'Chụp lại tình trạng phân của bé (đối chiếu bảng phân Bristol), các vùng da khô/mẩn đỏ, quầng thâm mắt hoặc nhãn thành phần các loại sữa/thực phẩm chức năng bé đang dùng.',
+      title: '2. Chụp ảnh thực tế để tiện theo dõi',
+      body: 'Chụp lại vùng da khô/mẩn đỏ, quầng thâm mắt, tình trạng phân hoặc nhãn sữa/thực phẩm bé đang dùng.',
     },
   ],
   evaluate({ answers, contextFlags }) {
@@ -124,17 +122,17 @@ export const allergyChecklist: ChecklistDefinition = {
     const hasHealthRisk = contextFlags.has('health_risk');
 
     const statsText =
-      `Đã chọn ${totalSelected}/22 biểu hiện tại ${activeGroups}/4 nhóm` +
+      `Đã chọn ${totalSelected}/22 dấu hiệu ở ${activeGroups}/4 nhóm` +
       (hasHealthRisk ? ' • Có tiền sử sức khỏe liên quan' : '') +
-      (hasFamilyRisk ? ' • Có tiền sử dị ứng gia đình' : '');
+      (hasFamilyRisk ? ' • Gia đình có người cơ địa dị ứng' : '');
 
     if (totalSelected === 0) {
       return {
         riskLevel: 'low',
-        riskTitle: 'Chưa ghi nhận dấu hiệu nguy cơ dị ứng rõ rệt',
+        riskTitle: 'Chưa thấy dấu hiệu đáng ngại',
         statsText,
-        summaryText: 'Hiện tại bé chưa có biểu hiện lâm sàng nào được tích chọn trong 4 nhóm triệu chứng.',
-        adviceText: 'Ba mẹ tiếp tục duy trì chế độ ăn đa dạng, lành mạnh và theo dõi thêm nếu có thay đổi thực đơn hoặc thời tiết.',
+        summaryText: 'Hiện tại bé chưa có dấu hiệu nào được chọn trong 4 nhóm.',
+        adviceText: 'Ba mẹ tiếp tục cho bé ăn uống đa dạng và theo dõi thêm khi thay đổi món mới hoặc thời tiết.',
         score: 0,
         breakdown,
       };
@@ -143,12 +141,10 @@ export const allergyChecklist: ChecklistDefinition = {
     if (totalSelected >= 6 && (activeGroups >= 3 || hasFamilyRisk)) {
       return {
         riskLevel: 'high',
-        riskTitle: 'MỨC 3: Nguy cơ cao / Cần rà soát chuyên sâu',
+        riskTitle: 'Nhiều dấu hiệu — Cần theo dõi & rà soát kỹ',
         statsText,
-        summaryText:
-          'Hệ miễn dịch của bé đang bị kích hoạt mạnh với tình trạng viêm âm ỉ kéo dài, ảnh hưởng trực tiếp đến tiêu hóa, hô hấp, giấc ngủ và sự phát triển thể chất của trẻ.',
-        adviceText:
-          'Cần ghi nhật ký ăn uống & triệu chứng 3–5 ngày và trao đổi cùng chuyên gia dinh dưỡng/y tế để xây dựng phác đồ loại trừ dị nguyên an toàn, phục hồi niêm mạc ruột và hỗ trợ miễn dịch.',
+        summaryText: 'Bé có nhiều biểu hiện lặp lại ở nhiều nhóm, có thể đang gặp phản ứng với thức ăn hoặc môi trường xung quanh.',
+        adviceText: 'Ba mẹ nên ghi nhật ký ăn uống 3–5 ngày, chụp lại biểu hiện thực tế và trao đổi cùng chuyên gia/bác sĩ để rà soát nhóm thức ăn nghi ngờ.',
         score: totalSelected,
         breakdown,
       };
@@ -157,10 +153,10 @@ export const allergyChecklist: ChecklistDefinition = {
     if (totalSelected >= 3 || activeGroups >= 2 || (totalSelected >= 1 && hasFamilyRisk)) {
       return {
         riskLevel: 'medium',
-        riskTitle: 'MỨC 2: Nguy cơ trung bình / Nghi ngờ dị ứng chậm',
+        riskTitle: 'Mức độ vừa — Nên để ý kỹ hơn',
         statsText,
-        summaryText: 'Cơ thể bé đang có dấu hiệu quá tải hoặc phản ứng dị ứng chậm (Non-IgE) với thực phẩm hoặc yếu tố môi trường.',
-        adviceText: 'Cần ghi nhật ký ăn uống 5–7 ngày và tham vấn chuyên gia dinh dưỡng/y tế để rà soát nhóm thực phẩm và tác nhân nghi ngờ.',
+        summaryText: 'Bé có một vài dấu hiệu lặp lại cho thấy cơ thể có thể đang nhạy cảm nhẹ với một số món ăn hoặc thời tiết.',
+        adviceText: 'Nên ghi lại nhật ký ăn uống 5–7 ngày để nhận ra món ăn hay khiến bé khó chịu.',
         score: totalSelected,
         breakdown,
       };
@@ -168,10 +164,10 @@ export const allergyChecklist: ChecklistDefinition = {
 
     return {
       riskLevel: 'low',
-      riskTitle: 'MỨC 1: Nguy cơ thấp / Theo dõi thêm',
+      riskTitle: 'Mức độ nhẹ — Theo dõi thêm',
       statsText,
-      summaryText: 'Bé chưa có dấu hiệu rõ rệt của dị ứng mạn tính. Có thể là phản ứng thích nghi tạm thời với thời tiết hoặc môi trường.',
-      adviceText: 'Ba mẹ theo dõi thêm trong 2 tuần, duy trì vệ sinh mũi họng và chế độ ăn đa dạng, lành mạnh.',
+      summaryText: 'Bé mới có 1–2 dấu hiệu nhẹ, có thể chỉ là phản ứng tạm thời với thời tiết hoặc môi trường.',
+      adviceText: 'Ba mẹ theo dõi thêm trong 2 tuần, giữ vệ sinh mũi họng và duy trì bữa ăn đa dạng.',
       score: totalSelected,
       breakdown,
     };

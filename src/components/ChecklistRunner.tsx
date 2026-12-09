@@ -171,16 +171,13 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
         <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-10">
-          {/* Phần 1: Thông tin chung */}
+          {/* Phần 1: Thông tin */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#8FAF91]/30 shadow-sm space-y-6">
             <div className="flex items-center gap-3 pb-4 border-b border-[#8FAF91]/20">
               <span className="w-8 h-8 rounded-full bg-[#174C3B] text-white flex items-center justify-center font-bold text-sm shrink-0">
                 1
               </span>
-              <div>
-                <h2 className="text-base sm:text-lg font-black text-[#174C3B]">Thông tin chung &amp; bối cảnh của trẻ</h2>
-                <p className="text-xs sm:text-sm text-[#5F6E66]">Giúp lưu hồ sơ tra cứu và đối chiếu kết quả phù hợp</p>
-              </div>
+              <h2 className="text-base sm:text-lg font-black text-[#174C3B]">Thông tin</h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
@@ -316,8 +313,8 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
                   2
                 </span>
                 <div>
-                  <h2 className="text-base sm:text-lg font-black text-[#174C3B]">Bảng hỏi sàng lọc biểu hiện</h2>
-                  <p className="text-xs sm:text-sm text-[#5F6E66]">Ba mẹ chọn các mục tương ứng với tình trạng thực tế của bé</p>
+                  <h2 className="text-base sm:text-lg font-black text-[#174C3B]">Dấu hiệu thường gặp</h2>
+                  <p className="text-xs sm:text-sm text-[#5F6E66]">Chọn các mục đúng với tình trạng của bé</p>
                 </div>
               </div>
               <span className="inline-flex items-center text-xs font-bold text-[#F08A4B] bg-orange-50 px-3 py-1.5 rounded-full border border-orange-200 self-start sm:self-center">
@@ -522,10 +519,10 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
             </div>
 
             <div className={`p-5 sm:p-6 rounded-2xl border space-y-3 ${riskStyles[result.riskLevel].box}`}>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#5F6E66]">Đánh giá sơ bộ</div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#5F6E66]">Nhận xét</div>
               <p className="text-sm sm:text-base text-[#174C3B] leading-relaxed font-medium">{result.summaryText}</p>
               <div className="pt-2 border-t border-black/5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#5F6E66] mb-1">Khuyến nghị hành động</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#5F6E66] mb-1">Gợi ý cho ba mẹ</div>
                 <p className="text-sm sm:text-base text-[#174C3B] leading-relaxed font-bold">{result.adviceText}</p>
               </div>
             </div>
@@ -552,7 +549,7 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
 
             {checklist.preparationSteps && (
               <div className="p-5 sm:p-6 rounded-2xl bg-[#EEF5EA]/70 border border-[#8FAF91]/40 space-y-4">
-                <h4 className="text-sm sm:text-base font-black text-[#174C3B]">Ba mẹ nên chuẩn bị ngay để theo dõi chính xác</h4>
+                <h4 className="text-sm sm:text-base font-black text-[#174C3B]">Ba mẹ có thể chuẩn bị thêm</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
                   {checklist.preparationSteps.map((step) => (
                     <div key={step.title} className="p-4 rounded-2xl bg-white border border-[#8FAF91]/30 space-y-1.5">

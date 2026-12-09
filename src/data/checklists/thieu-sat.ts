@@ -3,12 +3,11 @@ import { ChecklistDefinition } from './types';
 export const ironChecklist: ChecklistDefinition = {
   id: 'checklist_iron_deficiency',
   slug: 'danh-gia-thieu-sat',
-  badge: 'Công cụ khảo sát sàng lọc vi chất chuyên sâu',
-  title: 'Checklist đánh giá nguy cơ thiếu sắt ở trẻ rối loạn phát triển',
-  subtitle:
-    'Sắt là vi chất then chốt cho dẫn truyền thần kinh Dopamine, sự tập trung và giấc ngủ của trẻ. Dành 3 phút hoàn thành 14 câu hỏi dưới đây để phát hiện sớm nguy cơ thiếu sắt của con.',
-  submitLabel: 'Hoàn Thành & Xem Kết Quả Ngay',
-  resultHeading: 'Kết Quả Đánh Giá Nguy Cơ Thiếu Sắt',
+  badge: 'Dành cho ba mẹ',
+  title: 'Dấu hiệu nhận biết nguy cơ thiếu sắt ở trẻ',
+  subtitle: 'Chọn "Có" hoặc "Không" với 14 dấu hiệu dưới đây để xem gợi ý phù hợp cho con.',
+  submitLabel: 'Xem kết quả',
+  resultHeading: 'Kết quả tham khảo',
   requireAllQuestions: true,
   showBookingCta: false,
   disclaimerDetail:
@@ -16,9 +15,9 @@ export const ironChecklist: ChecklistDefinition = {
   groups: [
     {
       id: 'iron_14',
-      shortName: 'Sàng lọc 14 dấu hiệu',
-      title: '14 câu hỏi sàng lọc nguy cơ thiếu sắt',
-      subtitle: 'Ba mẹ vui lòng chọn "Có" hoặc "Không" tương ứng với biểu hiện của con',
+      shortName: '14 dấu hiệu',
+      title: '14 dấu hiệu thường gặp',
+      subtitle: 'Chọn "Có" hoặc "Không" theo tình trạng thực tế của con',
       items: [
         { id: 'iron_q1', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: 'Trẻ thường xuyên có biểu hiện da, môi hoặc lòng bàn tay nhợt hơn bình thường?' },
         { id: 'iron_q2', type: 'yes-no', pointsYes: 1, pointsNo: 0, text: 'Trẻ dễ mệt, ít vận động hoặc nhanh đuối hơn so với trước đây?' },
@@ -44,8 +43,8 @@ export const ironChecklist: ChecklistDefinition = {
       ],
     },
   ],
-  extraFieldsTitle: 'Thói quen ăn uống & ghi chú thêm của mẹ',
-  extraFieldsSubtitle: 'Giúp chuyên gia hiểu rõ hơn về khẩu phần ăn thực tế của con',
+  extraFieldsTitle: 'Ghi chú thêm',
+  extraFieldsSubtitle: 'Không bắt buộc — điền nếu ba mẹ muốn lưu thêm thông tin',
   extraFields: [
     {
       id: 'waterAndMilkAmount',
