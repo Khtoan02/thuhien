@@ -78,12 +78,16 @@ export const ironChecklist: ChecklistDefinition = {
         }
       : undefined;
 
+    const reassuranceNote =
+      'Lưu ý nhỏ: Ba mẹ khoan tự ý mua viên sắt hoặc thực phẩm bổ sung liều cao cho con uống khi chưa rà soát lại khẩu phần hay kiểm tra phù hợp, để tránh gây táo bón hoặc quá tải cho bé.';
+
     if (totalScore <= 2) {
       return {
         riskLevel: 'low',
         riskTitle: 'Nguy cơ thấp',
-        summaryText: `Tổng điểm sàng lọc: ${totalScore} điểm.`,
+        summaryText: `Tổng điểm tham khảo: ${totalScore} điểm.`,
         adviceText: 'Tiếp tục duy trì chế độ ăn đa dạng và có nguồn thực phẩm giàu sắt hằng ngày.',
+        reassuranceNote,
         score: totalScore,
         alertBox,
       };
@@ -92,9 +96,11 @@ export const ironChecklist: ChecklistDefinition = {
     if (totalScore <= 5) {
       return {
         riskLevel: 'medium',
-        riskTitle: 'Có nguy cơ thiếu sắt',
-        summaryText: `Tổng điểm sàng lọc: ${totalScore} điểm.`,
-        adviceText: 'Nên xem lại khẩu phần, đặc biệt lượng thực phẩm giàu sắt, và cân nhắc trao đổi với chuyên gia để đánh giá thêm.',
+        riskTitle: 'Có dấu hiệu cần lưu ý về sắt',
+        summaryText: `Tổng điểm tham khảo: ${totalScore} điểm. Khẩu phần hoặc khả năng hấp thu của bé có thể chưa đáp ứng đủ nhu cầu sắt hàng ngày.`,
+        adviceText:
+          'Ba mẹ có thể gửi kết quả này qua Zalo để cô Hiền xem giúp cách tăng nguồn sắt tự nhiên từ bữa ăn trước khi cân nhắc bổ sung thêm.',
+        reassuranceNote,
         score: totalScore,
         alertBox,
       };
@@ -102,10 +108,11 @@ export const ironChecklist: ChecklistDefinition = {
 
     return {
       riskLevel: 'high',
-      riskTitle: 'Nguy cơ cao',
-      summaryText: `Tổng điểm sàng lọc: ${totalScore} điểm.`,
+      riskTitle: 'Nhiều dấu hiệu — Nên kiểm tra kỹ tình trạng sắt',
+      summaryText: `Tổng điểm tham khảo: ${totalScore} điểm. Bé đang có nhiều dấu hiệu trùng khớp với tình trạng thiếu hụt sắt hoặc rào cản hấp thu.`,
       adviceText:
-        'Nên cho trẻ được đánh giá tình trạng sắt; thường cần kết hợp triệu chứng, chế độ ăn và các xét nghiệm như công thức máu, hemoglobin và ferritin để xác định chính xác.',
+        'Ba mẹ nên gửi kết quả này qua Zalo để được hướng dẫn rà soát lại khẩu phần giàu sắt, đồng thời cân nhắc cho bé kiểm tra thêm công thức máu và Ferritin tại cơ sở y tế.',
+      reassuranceNote,
       score: totalScore,
       alertBox,
     };

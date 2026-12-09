@@ -112,12 +112,15 @@ export const allergyChecklist: ChecklistDefinition = {
   ],
   evaluate({ answers, contextFlags }) {
     const breakdown = this.groups.map((g) => ({
+      id: g.id,
       label: g.shortName,
       count: g.items.filter((it) => Boolean(answers[it.id])).length,
       total: g.items.length,
     }));
     const totalSelected = breakdown.reduce((sum, g) => sum + g.count, 0);
-    const activeGroups = breakdown.filter((g) => g.count > 0).length;
+    const activeGroupsList = breakdown.filter((g) => g.count > 0);
+    const activeGroups = activeGroupsList.length;
+    const activeNames = activeGroupsList.map((g) => g.label).join(', ');
     const hasFamilyRisk = contextFlags.has('family_risk');
     const hasHealthRisk = contextFlags.has('health_risk');
 
@@ -125,6 +128,44 @@ export const allergyChecklist: ChecklistDefinition = {
       `Đã chọn ${totalSelected}/22 dấu hiệu ở ${activeGroups}/4 nhóm` +
       (hasHealthRisk ? ' • Có tiền sử sức khỏe liên quan' : '') +
       (hasFamilyRisk ? ' • Gia đình có người cơ địa dị ứng' : '');
+
+    // Personalized preparation steps based on selected groups
+    const customPrepSteps: Array<{ title: string; body: string }> = [];
+    const hasDigestive = (breakdown.find((b) => b.id === 'digestive')?.count || 0) > 0;
+    const hasSkin = (breakdown.find((b) => b.id === 'skin')?.count || 0) > 0;
+    const hasBehavior = (breakdown.find((b) => b.id === 'behavior_sleep')?.count || 0) > 0;
+
+    if (hasDigestive) {
+      customPrepSteps.push({
+        title: '1. Ghi lại bữa ăn, cữ sữa & tình trạng phân (3–5 ngày)',
+        body: 'Ghi ngắn gọn bé ăn gì, uống sữa gì và phản ứng tiêu hóa trong 24 giờ sau ăn (táo bón, phân sống, đầy hơi) để dễ tìm ra món gây khó chịu.',
+      });
+    } else if (hasBehavior) {
+      customPrepSteps.push({
+        title: '1. Ghi lại giờ ăn tối & khung giờ trằn trọc (3–5 ngày)',
+        body: 'Ghi lại món bé ăn trong ngày và thời điểm con hay cáu gắt, khó ngủ ban đêm để nhìn ra mối liên hệ giữa bữa ăn và giấc ngủ.',
+      });
+    } else {
+      customPrepSteps.push({
+        title: '1. Ghi lại bữa ăn & phản ứng (3–5 ngày)',
+        body: 'Ghi ngắn gọn bé ăn gì, uống gì và các dấu hiệu đi kèm trong 24 giờ sau ăn.',
+      });
+    }
+
+    if (hasSkin) {
+      customPrepSteps.push({
+        title: '2. Chụp ảnh vùng da & nhãn sản phẩm đang dùng',
+        body: 'Chụp rõ vùng da khô/mẩn đỏ lúc mới nổi, quầng thâm mắt và nhãn thành phần sữa, sữa tắm hoặc thực phẩm bé dùng hàng ngày.',
+      });
+    } else {
+      customPrepSteps.push({
+        title: '2. Chụp ảnh thực tế để tiện đối chiếu',
+        body: 'Chụp lại tình trạng phân, quầng thâm mắt hoặc nhãn các loại sữa/thực phẩm bổ sung bé đang dùng.',
+      });
+    }
+
+    const reassuranceNote =
+      'Lưu ý nhỏ: Ba mẹ khoan vội tự ý cắt bỏ hoàn toàn sữa hoặc nhiều nhóm thức ăn cùng lúc khi chưa có món thay thế phù hợp, để tránh con bị hụt năng lượng trong giai đoạn đang lớn.';
 
     if (totalSelected === 0) {
       return {
@@ -134,42 +175,51 @@ export const allergyChecklist: ChecklistDefinition = {
         summaryText: 'Hiện tại bé chưa có dấu hiệu nào được chọn trong 4 nhóm.',
         adviceText: 'Ba mẹ tiếp tục cho bé ăn uống đa dạng và theo dõi thêm khi thay đổi món mới hoặc thời tiết.',
         score: 0,
-        breakdown,
+        breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
       };
     }
 
     if (totalSelected >= 6 && (activeGroups >= 3 || hasFamilyRisk)) {
       return {
         riskLevel: 'high',
-        riskTitle: 'Nhiều dấu hiệu — Cần theo dõi & rà soát kỹ',
+        riskTitle: 'Nhiều dấu hiệu lặp lại — Nên rà soát kỹ cùng chuyên gia',
         statsText,
-        summaryText: 'Bé có nhiều biểu hiện lặp lại ở nhiều nhóm, có thể đang gặp phản ứng với thức ăn hoặc môi trường xung quanh.',
-        adviceText: 'Ba mẹ nên ghi nhật ký ăn uống 3–5 ngày, chụp lại biểu hiện thực tế và trao đổi cùng chuyên gia/bác sĩ để rà soát nhóm thức ăn nghi ngờ.',
+        summaryText: `Các dấu hiệu của con đang xuất hiện đồng thời ở ${activeNames}. Khi nhiều nhóm đi cùng nhau như vậy, việc tự thử loại trừ từng món tại nhà thường mất 2–4 tuần mà vẫn dễ kiêng nhầm hoặc bỏ sót nguyên nhân.`,
+        adviceText:
+          'Thay vì tự dò từng món, ba mẹ có thể ghi nhanh 3–5 ngày ăn uống rồi gửi kèm kết quả này qua Zalo để cô Hiền xem giúp hướng ưu tiên cho con.',
+        reassuranceNote,
+        customPrepSteps,
         score: totalSelected,
-        breakdown,
+        breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
       };
     }
 
     if (totalSelected >= 3 || activeGroups >= 2 || (totalSelected >= 1 && hasFamilyRisk)) {
       return {
         riskLevel: 'medium',
-        riskTitle: 'Mức độ vừa — Nên để ý kỹ hơn',
+        riskTitle: 'Mức độ vừa — Cần để ý mối liên hệ giữa các bữa ăn',
         statsText,
-        summaryText: 'Bé có một vài dấu hiệu lặp lại cho thấy cơ thể có thể đang nhạy cảm nhẹ với một số món ăn hoặc thời tiết.',
-        adviceText: 'Nên ghi lại nhật ký ăn uống 5–7 ngày để nhận ra món ăn hay khiến bé khó chịu.',
+        summaryText: `Con đang có dấu hiệu xuất hiện ở ${activeNames}. Điều khó nhất khi tự theo dõi ở nhà là khó phân biệt món nào thực sự khiến con khó chịu nếu các dấu hiệu xuất hiện chậm sau bữa ăn.`,
+        adviceText:
+          'Ba mẹ nên ghi nhật ký ăn uống 3–5 ngày và có thể gửi ảnh kết quả này qua Zalo để cô Hiền xem giúp xem nên bắt đầu để ý từ nhóm món nào trước.',
+        reassuranceNote,
+        customPrepSteps,
         score: totalSelected,
-        breakdown,
+        breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
       };
     }
 
     return {
       riskLevel: 'low',
-      riskTitle: 'Mức độ nhẹ — Theo dõi thêm',
+      riskTitle: 'Mức độ nhẹ — Theo dõi thêm ở nhà',
       statsText,
-      summaryText: 'Bé mới có 1–2 dấu hiệu nhẹ, có thể chỉ là phản ứng tạm thời với thời tiết hoặc môi trường.',
-      adviceText: 'Ba mẹ theo dõi thêm trong 2 tuần, giữ vệ sinh mũi họng và duy trì bữa ăn đa dạng.',
+      summaryText: `Bé mới có ${totalSelected} dấu hiệu nhẹ ở nhóm ${activeNames}, có thể chỉ là phản ứng tạm thời với thời tiết hoặc môi trường.`,
+      adviceText:
+        'Ba mẹ theo dõi thêm trong 1–2 tuần; nếu thấy dấu hiệu lặp lại nhiều hơn sau một món ăn quen, hãy nhắn kết quả này để cô Hiền gợi ý cách kiểm tra nhẹ nhàng.',
+      reassuranceNote,
+      customPrepSteps,
       score: totalSelected,
-      breakdown,
+      breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
     };
   },
 };

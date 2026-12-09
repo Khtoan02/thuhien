@@ -51,6 +51,8 @@ export interface EvaluationOutput {
   statsText?: string;
   summaryText: string;
   adviceText: string;
+  reassuranceNote?: string;
+  customPrepSteps?: Array<{ title: string; body: string }>;
   score: number;
   alertBox?: {
     title: string;

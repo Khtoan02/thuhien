@@ -27,6 +27,24 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
   const [extraValues, setExtraValues] = useState<Record<string, string>>({});
   const [result, setResult] = useState<EvaluationOutput | null>(null);
   const [saving, setSaving] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopySummary() {
+    if (!result) return;
+    const childLabel = childName.trim() || 'Bé';
+    const ageLabel = childAge.trim() ? ` (${childAge.trim()})` : '';
+    const breakdownText = result.breakdown
+      ? '\n' + result.breakdown.map((b) => `- ${b.label}: ${b.count}/${b.total}`).join('\n')
+      : '';
+    const summaryText = `Cô Hiền xem giúp mình kết quả của ${childLabel}${ageLabel} nhé:\n• Bài: ${checklist.title}\n• Kết quả: ${result.riskTitle}${result.statsText ? `\n• Chi tiết: ${result.statsText}` : ''}${breakdownText}\nNhờ cô gợi ý giúp mình nên để ý điều chỉnh từ đâu trước ạ.`;
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   const allQuestions = useMemo(() => checklist.groups.flatMap((g) => g.items), [checklist]);
   const answeredCount = useMemo(
@@ -533,11 +551,17 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
               </div>
             )}
 
-            {checklist.preparationSteps && (
+            {result.reassuranceNote && (
+              <div className="p-4 rounded-2xl bg-[#FAF7F0] border border-[#8FAF91]/40 text-xs sm:text-sm text-[#174C3B] leading-relaxed">
+                {result.reassuranceNote}
+              </div>
+            )}
+
+            {(result.customPrepSteps || checklist.preparationSteps) && (
               <div className="p-5 sm:p-6 rounded-2xl bg-[#EEF5EA]/70 border border-[#8FAF91]/40 space-y-4">
                 <h4 className="text-sm sm:text-base font-black text-[#174C3B]">Ba mẹ có thể chuẩn bị thêm</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                  {checklist.preparationSteps.map((step) => (
+                  {(result.customPrepSteps || checklist.preparationSteps || []).map((step) => (
                     <div key={step.title} className="p-4 rounded-2xl bg-white border border-[#8FAF91]/30 space-y-1.5">
                       <div className="font-black text-[#174C3B]">{step.title}</div>
                       <p className="text-[#5F6E66] leading-relaxed">{step.body}</p>
@@ -547,22 +571,35 @@ export function ChecklistRunner({ slug }: ChecklistRunnerProps) {
               </div>
             )}
 
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a
-                href={SITE_INFO.zaloLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#0068FF] text-white hover:bg-blue-600 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-              >
-                <span>Nhắn Zalo Gửi Kết Quả</span>
-              </a>
+            <div className="pt-2 space-y-3 text-center">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#EEF5EA] border border-[#8FAF91]/50 text-[#174C3B] hover:bg-[#E0EBDC] font-bold text-sm transition-all cursor-pointer"
+                >
+                  {copied ? '✓ Đã copy! Dán vào Zalo nhé' : 'Copy tóm tắt gửi cô Hiền'}
+                </button>
 
-              <Link
-                href={parentPhone.trim() ? `/tra-cuu?phone=${encodeURIComponent(parentPhone.trim())}` : '/tra-cuu'}
-                className="w-full sm:w-auto px-6 py-3 rounded-full bg-white border border-[#174C3B] text-[#174C3B] hover:bg-zinc-50 font-bold text-sm transition-all text-center"
-              >
-                Tra Cứu Kết Quả
-              </Link>
+                <a
+                  href={SITE_INFO.zaloLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#0068FF] text-white hover:bg-blue-600 font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Gửi qua Zalo cho cô Hiền</span>
+                </a>
+
+                <Link
+                  href={parentPhone.trim() ? `/tra-cuu?phone=${encodeURIComponent(parentPhone.trim())}` : '/tra-cuu'}
+                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-white border border-[#174C3B] text-[#174C3B] hover:bg-zinc-50 font-bold text-sm transition-all text-center"
+                >
+                  Tra Cứu Kết Quả
+                </Link>
+              </div>
+              <p className="text-[11px] sm:text-xs text-[#5F6E66]">
+                Gợi ý: Bấm <strong>Copy tóm tắt</strong> rồi dán vào Zalo để không cần gõ lại từ đầu.
+              </p>
             </div>
           </div>
         )}

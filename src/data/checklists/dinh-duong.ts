@@ -93,17 +93,34 @@ export const nutritionChecklist: ChecklistDefinition = {
   ],
   evaluate({ answers, contextFlags }) {
     const breakdown = this.groups.map((g) => ({
+      id: g.id,
       label: g.shortName,
       count: g.items.filter((it) => Boolean(answers[it.id])).length,
       total: g.items.length,
     }));
     const totalSelected = breakdown.reduce((sum, g) => sum + g.count, 0);
-    const activeGroups = breakdown.filter((g) => g.count > 0).length;
+    const activeGroupsList = breakdown.filter((g) => g.count > 0);
+    const activeGroups = activeGroupsList.length;
+    const activeNames = activeGroupsList.map((g) => g.label).join(', ');
     const hasRiskContext = contextFlags.has('nutrition_risk');
 
     const statsText =
       `Đã chọn ${totalSelected}/20 dấu hiệu ở ${activeGroups}/4 nhóm` +
       (hasRiskContext ? ' • Có dấu hiệu biếng ăn / tiêu hóa' : '');
+
+    const reassuranceNote =
+      'Lưu ý nhỏ: Ba mẹ khoan tự ý cắt bỏ hoàn toàn sữa hay ép con ăn thêm lượng lớn trong một bữa khi bụng con chưa tiêu hóa kịp, dễ làm con sợ bữa ăn hơn.';
+
+    const customPrepSteps: Array<{ title: string; body: string }> = [
+      {
+        title: '1. Ghi lại bữa ăn & lượng sữa/nước (3–5 ngày)',
+        body: 'Ghi ngắn gọn bé ăn gì, uống bao nhiêu sữa mỗi ngày, món bé thích/né và tình trạng đi ngoài, giấc ngủ.',
+      },
+      {
+        title: '2. Chụp ảnh 1–2 bữa ăn & nhãn sữa đang dùng',
+        body: 'Chụp lại khẩu phần thực tế của con và mặt sau hộp sữa hoặc vitamin bé đang uống để dễ cân đối lại.',
+      },
+    ];
 
     if (totalSelected === 0) {
       return {
@@ -113,31 +130,37 @@ export const nutritionChecklist: ChecklistDefinition = {
         summaryText: 'Hiện tại bé chưa có dấu hiệu nào được chọn trong 4 nhóm.',
         adviceText: 'Ba mẹ tiếp tục giữ thực đơn đa dạng, đủ nhóm chất và hạn chế đồ ngọt chế biến sẵn.',
         score: 0,
-        breakdown,
+        breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
       };
     }
 
     if (totalSelected >= 6 && (activeGroups >= 3 || hasRiskContext)) {
       return {
         riskLevel: 'high',
-        riskTitle: 'Nhiều dấu hiệu — Cần điều chỉnh kỹ hơn',
+        riskTitle: 'Nhiều dấu hiệu — Cần sắp xếp lại lộ trình bữa ăn',
         statsText,
-        summaryText: 'Bé đang gặp nhiều vấn đề cùng lúc về thói quen ăn uống, tiêu hóa và nguy cơ thiếu chất.',
-        adviceText: 'Ba mẹ nên ghi nhật ký ăn uống 3–5 ngày, chụp lại khẩu phần & nhãn sữa đang dùng để trao đổi cùng chuyên gia/bác sĩ điều chỉnh phù hợp.',
+        summaryText: `Các vấn đề của con đang đan xen ở ${activeNames}. Khi nhiều khâu cùng vướng một lúc, việc tự sửa từng thứ ở nhà thường mất 2–4 tuần mà vẫn dễ lúng túng không biết gỡ từ đâu trước.`,
+        adviceText:
+          'Ba mẹ có thể gửi nhanh kết quả này kèm ảnh 1–2 bữa ăn gần nhất qua Zalo để cô Hiền xem giúp điểm cần ưu tiên điều chỉnh trước cho con.',
+        reassuranceNote,
+        customPrepSteps,
         score: totalSelected,
-        breakdown,
+        breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
       };
     }
 
     if (totalSelected >= 3 || activeGroups >= 2 || (totalSelected >= 1 && hasRiskContext)) {
       return {
         riskLevel: 'medium',
-        riskTitle: 'Mức độ vừa — Nên điều chỉnh lại bữa ăn',
+        riskTitle: 'Mức độ vừa — Nên cân đối lại khẩu phần & nếp ăn',
         statsText,
-        summaryText: 'Khẩu phần hoặc thói quen ăn uống của bé đang mất cân đối ở một vài điểm (đồ ngọt, sữa, ít rau hoặc ít vận động).',
-        adviceText: 'Nên ghi nhật ký ăn uống 5–7 ngày, giảm dần đồ ngọt/màn hình khi ăn và tăng món tự nhiên giàu dinh dưỡng.',
+        summaryText: `Khẩu phần hoặc nếp ăn của bé đang có điểm cần lưu ý ở ${activeNames}. Điểm khó khi tự chỉnh tại nhà là cân bằng giữa việc giảm món không có lợi mà vẫn giữ đủ năng lượng cho con.`,
+        adviceText:
+          'Nên ghi lại 3–5 ngày ăn uống và gửi kết quả này qua Zalo nếu ba mẹ muốn cô Hiền gợi ý cách thay thế món phù hợp với khẩu vị của bé.',
+        reassuranceNote,
+        customPrepSteps,
         score: totalSelected,
-        breakdown,
+        breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
       };
     }
 
@@ -145,10 +168,12 @@ export const nutritionChecklist: ChecklistDefinition = {
       riskLevel: 'low',
       riskTitle: 'Mức độ nhẹ — Theo dõi thêm',
       statsText,
-      summaryText: 'Bé mới có 1–2 dấu hiệu nhẹ về thói quen ăn uống, chưa đáng lo ngại.',
-      adviceText: 'Ba mẹ theo dõi thêm trong 2 tuần, giữ giờ ăn đều đặn và đa dạng món ăn theo tuổi.',
+      summaryText: `Bé mới có ${totalSelected} dấu hiệu nhẹ ở nhóm ${activeNames}, chưa đáng lo ngại.`,
+      adviceText: 'Ba mẹ theo dõi thêm trong 1–2 tuần, giữ giờ ăn đều đặn và đa dạng món ăn theo tuổi.',
+      reassuranceNote,
+      customPrepSteps,
       score: totalSelected,
-      breakdown,
+      breakdown: breakdown.map(({ label, count, total }) => ({ label, count, total })),
     };
   },
 };
